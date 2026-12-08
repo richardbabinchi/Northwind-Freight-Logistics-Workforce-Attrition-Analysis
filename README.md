@@ -1,39 +1,49 @@
-# Northwind Freight Logistics | Workforce attrition in Power BI
+# Northwind Freight Logistics | Why did headcount fall in 2024?
 
-Northwind ended December 2024 with 438 employees, down from 447 in November. Nine people left during December and nobody joined. I built a two-page Power BI report to answer the questions behind that change: was the workforce already shrinking, and what could HR learn from the people who left?
+**Power BI · DAX · Workforce analytics**  
+*10Alytics case study · 900 employees · Four Nigerian branches · 2019–2024*
 
-**Project:** 10Alytics workforce analytics case study  
-**Tools:** Power BI Desktop and DAX  
-**Data:** 2,503 employee lifecycle events covering 900 employees across four Nigerian branches, 2019–2024
+**Northwind closed 2024 with 40 fewer employees.** It hired 68 people and lost 108, taking headcount from 478 to 438. December accounted for nine of those 40 net losses. Across the full six-year record, one in four departures was a high performer leaving voluntarily.
 
-## The report
+| Management question | Finding | Decision it supports |
+|---|---|---|
+| Did hiring keep pace in 2024? | 68 hires against 108 exits. December alone had nine exits and zero hires. | Check which of the 40 net positions operations needs to refill. |
+| Where should HR start its retention review? | 116 of 462 departures were voluntary exits by high performers. Of those 116, 29 cited a better offer. | Review the roles and pay bands behind those 29 cases before proposing a wider pay change. |
 
-| Page | What a manager can explore |
-|---|---|
-| Workforce Overview | Compare headcount, hires and exits with the previous month, follow the monthly headcount trend, and compare departures across departments and genders. |
-| Attrition Deep Dive | Examine when people left, how long they stayed, whether departures were voluntary, and how exit counts varied by age and gender. Review individual exit reasons alongside performance ratings. |
+![Power BI Workforce Overview filtered to 2024, showing 438 closing headcount, 68 hires, 108 exits and the monthly headcount trend](assets/workforce-overview.png)
 
-## What the data showed
+## Project overview
 
-**Headcount was already falling before December.** It went from 452 in October to 447 in November and 438 in December. Exits rose from five in November to nine in December. With no December hires, those nine exits account for the entire monthly decline.
+I built a two-page Power BI report for a logistics management team that needs to plan staffing across Lagos, Abuja, Port Harcourt and Kano. The underlying file contains 2,503 events, including hires, departures, reviews, promotions and transfers. I counted hire and exit events separately so a performance review could never count as another employee joining or leaving.
 
-**One in four exits was a high performer leaving voluntarily.** Across the full period, 121 leavers were rated *Exceeds Expectations*. Five of those exits were involuntary. Applying both the performance and exit-type criteria gave 116 regretted exits out of 462 departures (25.11%). HR could start by reviewing the recorded reasons for those 116 departures. The brief supplies no approved threshold for judging whether that share is acceptable.
+**Workforce Overview** tracks month-end headcount, hiring and departures. **Attrition Deep Dive** examines tenure at exit, performance, recorded exit reasons, salary bands, age groups and recruitment channels.
 
-**February recorded the most departures across the six years.** February accounted for 56 exits and March for 54. Before changing staffing plans around those months, I would check the breakdown by year to see how consistently the pattern occurred.
+## Detailed analysis
 
-## How I checked the figures
+### The annual staffing gap widened at year end
 
-The source records hires, reviews, promotions, transfers and exits. One employee can appear several times. For exit measures, I counted exit events so a performance review could never be counted as a departure. I calculated age at the date of departure and used that age to group leavers.
+Headcount fell from **452 in October to 447 in November and 438 in December**. November recorded five exits. December recorded nine. Nobody joined in either month. Reconciling the monthly figures shows how the decline arose and gives managers a check on the headline count.
 
-| Check | Result |
-|---|---:|
-| December closing headcount | 447 opening + 0 hires − 9 exits = **438** |
-| December change in monthly exits | 9 in December − 5 in November = **+4** |
-| Share of all employees hired who had left by the end of 2024 | 462 ÷ 900 = **51.33%** |
-| Voluntary share of all exits | 439 ÷ 462 = **95.02%** |
+The overview screenshot uses the **2024 year filter**. Its 12.00% figure equals 108 exits divided by 900 historical hires. For annual workforce planning I use the reconciled counts above. A conventional annual turnover calculation would need an explicitly defined average workforce denominator.
 
-The 51.33% figure covers the entire 2019–2024 hiring history. Monthly turnover answers a different question and requires a workforce denominator for that month. The age chart likewise shows the number of departures in each group. Comparing the likelihood of leaving would also require the size of each age group in the workforce.
+### High-performing leavers had different reasons for leaving
 
-## What remains open
+The exit records identify **121** people rated *Exceeds Expectations*. Five left involuntarily. Applying both the performance and voluntary-exit criteria gives **116 regretted exits**, or **25.11% of all 462 departures**. A better offer was the most common recorded reason in this group (29), followed by retirement (24), relocation (22), personal reasons (21) and career change (20). Those categories point to different actions for HR.
 
-The referral card shows the share of referral hires still employed at the end of the dataset. Whether referral hires stay longer than other hires remains an open question because the groups can have different lengths of follow-up.
+![Power BI Attrition Deep Dive across all years, showing regretted exits, average tenure, voluntary exit share, monthly exits and recruitment channels](assets/attrition-deep-dive.png)
+
+### February had the highest combined exit count
+
+February recorded **56 exits** across the case history, followed by March with **54**. The small gap is a reason to break the figures down by year and branch before staffing around a presumed seasonal peak. The referral card likewise describes the proportion of referral hires still employed at the reporting cut-off. Comparing how long different hiring channels retain staff would require equivalent follow-up periods.
+
+## Recommendations
+
+1. **Operations:** Reconcile the net loss of 40 with budgeted positions and route or shift requirements by branch. This distinguishes planned reductions from roles that need cover.
+2. **HR:** Start with the 29 high performers who cited a better offer. Compare their roles, pay bands and tenure, and use exit feedback to investigate what made the offers attractive.
+3. **Workforce planning:** Pair hiring and exits in the monthly review. Report the opening headcount, hires, exits and closing headcount together so managers can see what changed.
+
+## Conclusion
+
+The clearest operational finding is the 2024 hiring shortfall. The clearest retention lead is a specific group of 29 employees whose exit records warrant follow-up. The first finding can inform staffing decisions now. The second gives HR a focused investigation before it commits to an intervention.
+
+[Reproduce the headline figures with the supplied case-study CSV](analysis/verify.py). Source: 10Alytics, *Northwind Freight Logistics — Workforce Attrition & Retention Analysis*.
